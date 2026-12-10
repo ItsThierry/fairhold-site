@@ -157,10 +157,10 @@ h2 { margin-top: 30px; font: 800 24px/1.1 "Bricolage Grotesque", "Bricolage Fall
     if (pt) iosA.href = iosA.getAttribute('data-store') + '?pt=' + encodeURIComponent(pt) + '&ct=' + encodeURIComponent(s) + '&mt=8';
   }
   if (live(andA)) {
-    // A paid Facebook ad's link says ?s=fbboost-...; everything else is a printed piece (QR).
-    var paid = s.indexOf('fbboost') === 0;
-    andA.href = andA.getAttribute('data-store') + '&referrer=' +
-      encodeURIComponent((paid ? 'utm_source=facebook&utm_medium=paid' : 'utm_source=fairhold-print&utm_medium=qr') + '&utm_campaign=' + s);
+    // A paid Facebook ad's link says ?s=fbboost-...; the short link /viber says ?s=viber; everything else is a printed piece (QR).
+    var src = s.indexOf('fbboost') === 0 ? 'utm_source=facebook&utm_medium=paid'
+      : (s === 'viber' ? 'utm_source=viber&utm_medium=social' : 'utm_source=fairhold-print&utm_medium=qr');
+    andA.href = andA.getAttribute('data-store') + '&referrer=' + encodeURIComponent(src + '&utm_campaign=' + s);
   }
 
   // This phone's link first; the other one stays below, lighter, for a friend's phone.
