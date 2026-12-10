@@ -109,7 +109,7 @@ h2 { margin-top: 30px; font: 800 24px/1.1 "Bricolage Grotesque", "Bricolage Fall
   <div class="going" id="going" role="status" hidden><span id="going-text">Opening the store…</span><button type="button" id="cancel">Cancel</button></div>
   <div id="links">
     <a class="btn" id="ios" href="https://apps.apple.com/app/apple-store/id6829541304" data-live="1"
-       data-store="https://apps.apple.com/app/apple-store/id6829541304" data-apple-pt="">
+       data-store="https://apps.apple.com/app/apple-store/id6829541304" data-apple-pt="129857776">
       <img src="assets/brand/app-store-badge.svg" alt="" width="204" height="68"><span class="sr">iPhone<small id="ios-sub">Get it on the App Store</small></span></a>
     <p class="note" id="ios-note" hidden>Fairhold for iPhone is in testing. The link opens Apple's TestFlight app, which installs the test version.</p>
     <a class="btn" id="android" href="https://play.google.com/store/apps/details?id=com.lpj.holdback" data-live="1"
@@ -157,8 +157,10 @@ h2 { margin-top: 30px; font: 800 24px/1.1 "Bricolage Grotesque", "Bricolage Fall
     if (pt) iosA.href = iosA.getAttribute('data-store') + '?pt=' + encodeURIComponent(pt) + '&ct=' + encodeURIComponent(s) + '&mt=8';
   }
   if (live(andA)) {
+    // A paid Facebook ad's link says ?s=fbboost-...; everything else is a printed piece (QR).
+    var paid = s.indexOf('fbboost') === 0;
     andA.href = andA.getAttribute('data-store') + '&referrer=' +
-      encodeURIComponent('utm_source=fairhold-print&utm_medium=qr&utm_campaign=' + s);
+      encodeURIComponent((paid ? 'utm_source=facebook&utm_medium=paid' : 'utm_source=fairhold-print&utm_medium=qr') + '&utm_campaign=' + s);
   }
 
   // This phone's link first; the other one stays below, lighter, for a friend's phone.
